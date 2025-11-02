@@ -1,0 +1,31 @@
+﻿
+@model MyChatApp.Models.ChatViewModel
+@{
+    ViewData["Title"] = "Chat";
+}
+
+<h2>Chat Window</h2>
+
+<div class="chat-history" style="border:1px solid #ccc; padding:1em; height:300px; overflow-y:auto; margin-bottom:1em;">
+    @if (Model.Messages != null && Model.Messages.Any())
+    {
+        foreach (var message in Model.Messages)
+        {
+            <div style="margin-bottom:0.5em;">
+                <strong>@message.Role:</strong>
+                <span>@message.Content</span>
+            </div>
+        }
+    }
+    else
+    {
+        <div>No messages yet.</div>
+    }
+</div>
+
+<form method="post">
+    <div class="form-group" style="display:flex;">
+        <input asp-for="CurrentMessage" class="form-control" style="flex:1; margin-right:0.5em;" autocomplete="off" placeholder="Type your message..." />
+        <button type="submit" class="btn btn-primary">Send</button>
+    </div>
+</form>
